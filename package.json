@@ -1,0 +1,28 @@
+{
+  "name": "LivePusherPro",
+  "id": "LivePusherPro",
+  "version": "0.1.0",
+  "description": "原生相机采集 + RTMP 推流插件：AVCaptureSession 自管采集（1080p / 连续自动对焦 / 点击对焦 / 双指变焦 / 超广角 / 补光），HaishinKit 负责 H.264 硬编与 RTMP 推流。替换 iOS 端 live-pusher（又拍云 SDK）以提升画质与对焦响应。",
+  "_dp_type": "nativeplugin",
+  "_dp_nativeplugin": {
+    "ios": {
+      "plugins": [
+        {
+          "type": "module",
+          "name": "LivePusherPro",
+          "class": "LivePusherProModule"
+        }
+      ],
+      "integrateType": "framework",
+      "deploymentTarget": "13.0",
+      "frameworks": [
+        "AVFoundation.framework",
+        "CoreMedia.framework",
+        "CoreVideo.framework",
+        "AudioToolbox.framework",
+        "VideoToolbox.framework",
+        "CoreImage.framework"
+      ]
+    }
+  }
+}

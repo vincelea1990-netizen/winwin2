@@ -1,0 +1,38 @@
+name: LivePusherPro
+options:
+  bundleIdPrefix: cc.livehub
+  deploymentTarget:
+    iOS: "13.0"
+  createIntermediateGroups: true
+
+packages:
+  HaishinKit:
+    url: https://github.com/shogo4405/HaishinKit.swift
+    from: "1.8.0"
+
+targets:
+  LivePusherPro:
+    type: framework
+    platform: iOS
+    sources:
+      - LivePusherProEngine.swift
+      - LivePusherProBeauty.swift
+      - LivePusherProModule.h
+      - LivePusherProModule.m
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cc.livehub.livepusherpro
+        PRODUCT_NAME: LivePusherPro
+        DEFINES_MODULE: YES
+        SWIFT_VERSION: "5.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "13.0"
+        ENABLE_BITCODE: NO
+        BUILD_LIBRARY_FOR_DISTRIBUTION: NO
+        HEADER_SEARCH_PATHS:
+          - $(SRCROOT)/ci-include
+        OTHER_LDFLAGS:
+          - "-undefined"
+          - "dynamic_lookup"
+    dependencies:
+      - package: HaishinKit
+        product: HaishinKit
